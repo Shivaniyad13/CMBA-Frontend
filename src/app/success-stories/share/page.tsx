@@ -203,15 +203,15 @@ export default function ShareSuccessStoryPage() {
               Story Submitted Successfully!
             </h1>
             <p className="text-muted-foreground max-w-lg mx-auto text-base">
-              Thank you for sharing your journey of hope and courage. Your story has been successfully published and is now visible on the Home Page to inspire thousands of others!
+              Thank you for sharing your journey of hope and courage. Your story has been successfully submitted and is now visible on the Home Page after admin verification  to inspire thousands of others!
             </p>
             <div className="pt-6 flex flex-wrap justify-center gap-4">
-              <Button
+              {/* <Button
                 onClick={() => router.push("/#success-stories")}
                 className="bg-pink-600 hover:bg-pink-700 text-white shadow-md rounded-xl px-8 h-12 cursor-pointer font-bold"
               >
                 View Your Story on Home Page
-              </Button>
+              </Button> */}
               <Button
                 variant="outline"
                 onClick={() => router.push("/success-stories")}
@@ -470,7 +470,7 @@ export default function ShareSuccessStoryPage() {
                   required
                 />
                 <Label htmlFor="consent" className="text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-300 cursor-pointer select-none">
-                  I hereby authorize Breast Cancer Awareness Mission to review, edit, and publish my success story, including my name, location, recovery journey details, and uploaded media files, on their public portal to spread medical awareness. <span className="text-pink-500 font-bold">*</span>
+                  I here by authorize  Cancer Mukt Bharat Abhiyan to review, edit, and publish my success story, including my name, location, recovery journey details, and uploaded media files, on their public portal to spread medical awareness. <span className="text-pink-500 font-bold">*</span>
                 </Label>
               </div>
 

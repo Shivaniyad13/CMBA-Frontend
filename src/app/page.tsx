@@ -108,69 +108,145 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ BREAST SELF-EXAMINATION GUIDE ============ */}
+      {/* ============ AWARENESS GUIDES: BREAST (LEFT) + CERVICAL (RIGHT) ============ */}
       <section className="bg-gradient-to-b from-pink-50/60 via-white to-white py-12 sm:py-16">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-8 max-w-3xl space-y-3 text-center sm:mb-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-3 py-1 text-xs font-bold text-pink-700">
-              <Timer className="h-4 w-4" />
-              Cancer Mukt Bharat Abhiyan
-            </span>
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-              Breast Self-Examination Guide
-            </h2>
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              Learn the basic steps of becoming familiar with your body and noticing changes. This guide is for awareness and does not replace professional medical advice or screening.
-            </p>
-          </div>
+          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
 
-          <div className="grid items-start gap-6 lg:grid-cols-5 lg:gap-8">
-            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-slate-950 shadow-md lg:col-span-3">
-              <div className="flex items-center gap-2 bg-white px-4 py-3">
-                <Play className="h-4 w-4 fill-primary text-primary" />
-                <h3 className="text-sm font-bold text-slate-800">BSE Video Guide</h3>
+            {/* ───────────── LEFT: BREAST SELF-EXAMINATION GUIDE ───────────── */}
+            <div className="rounded-2xl border border-pink-100 bg-white/70 p-5 sm:p-6 shadow-sm">
+              <div className="mb-6 space-y-3 text-center">
+                <span className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-3 py-1 text-xs font-bold text-pink-700">
+                  <Timer className="h-4 w-4" />
+                  Cancer Mukt Bharat Abhiyan
+                </span>
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                  Breast Self-Examination Guide
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  Learn the basic steps of becoming familiar with your body and
+                  noticing changes. This guide is for awareness and does not
+                  replace professional medical advice or screening.
+                </p>
               </div>
-              <video
-                src="https://res.cloudinary.com/cmqbtzgw/video/upload/v1789020972/euhbbZb3sNXxgOi6g2MF_42G6uUncFHU.mp4"
-                controls
-                playsInline
-                preload="metadata"
-                className="aspect-video w-full object-contain"
-              />
-            </div>
 
-            <div className="space-y-3 lg:col-span-2">
-              {[
-                { title: "Visual inspection", detail: "Look in a mirror with your arms relaxed and notice visible changes in shape or skin." },
-                { title: "Arms-raised check", detail: "Raise your arms and look for changes in the breast or nipple area." },
-                { title: "Check while lying down", detail: "Use the pads of your fingers and a consistent pattern to feel each breast and underarm." },
-                { title: "Check while standing", detail: "Repeat a gentle, systematic check while standing or in the shower." },
-                { title: "Track changes", detail: "Note changes and contact a healthcare professional if you notice something unusual." },
-              ].map((step, index) => (
-                <div key={step.title} className="flex gap-3 rounded-xl border border-pink-100 bg-white p-3.5 shadow-sm">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-primary">
-                    {index + 1}
-                  </span>
-                  <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-slate-800">{step.title}</h3>
-                    <p className="text-xs leading-relaxed text-slate-600">{step.detail}</p>
+              <div className="grid items-start gap-5">
+                <div className="overflow-hidden rounded-2xl border border-pink-100 bg-slate-950 shadow-md">
+                  <div className="flex items-center gap-2 bg-white px-4 py-3">
+                    <Play className="h-4 w-4 fill-primary text-primary" />
+                    <h3 className="text-sm font-bold text-slate-800">BSE Video Guide</h3>
                   </div>
+                  <video
+                    src="https://res.cloudinary.com/cmqbtzgw/video/upload/v1789020972/euhbbZb3sNXxgOi6g2MF_42G6uUncFHU.mp4"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full object-contain"
+                  />
                 </div>
-              ))}
-            </div>
-          </div>
 
-          <div className="mt-7 flex flex-col items-center gap-3 text-center">
-            <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
-              <CheckCircle className="h-4 w-4 text-emerald-600" />
-              For step-by-step instructions and the interactive timer, open the full guide.
-            </p>
-            <Link href="/learn/bse-guide">
-              <Button className="bg-pink-600 font-semibold text-white shadow-sm hover:bg-pink-700">
-                Open Interactive BSE Guide
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
+                <div className="space-y-3">
+                  {[
+                    { title: "Visual inspection", detail: "Look in a mirror with your arms relaxed and notice visible changes in shape or skin." },
+                    { title: "Arms-raised check", detail: "Raise your arms and look for changes in the breast or nipple area." },
+                    { title: "Check while lying down", detail: "Use the pads of your fingers and a consistent pattern to feel each breast and underarm." },
+                    { title: "Check while standing", detail: "Repeat a gentle, systematic check while standing or in the shower." },
+                    { title: "Track changes", detail: "Note changes and contact a healthcare professional if you notice something unusual." },
+                  ].map((step, index) => (
+                    <div key={step.title} className="flex gap-3 rounded-xl border border-pink-100 bg-white p-3.5 shadow-sm">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-primary">
+                        {index + 1}
+                      </span>
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-bold text-slate-800">{step.title}</h3>
+                        <p className="text-xs leading-relaxed text-slate-600">{step.detail}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-col items-center gap-3 text-center">
+                <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
+                  <CheckCircle className="h-4 w-4 text-emerald-600" />
+                  For step-by-step instructions and the interactive timer, open the full guide.
+                </p>
+                <Link href="/learn/bse-guide">
+                  <Button className="bg-pink-600 font-semibold text-white shadow-sm hover:bg-pink-700">
+                    Open Interactive BSE Guide
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* ───────────── RIGHT: CERVICAL CANCER AWARENESS ───────────── */}
+            <div className="rounded-2xl border border-rose-100 bg-white/70 p-5 sm:p-6 shadow-sm">
+              <div className="mb-6 space-y-3 text-center">
+                <span className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-100 px-3 py-1 text-xs font-bold text-rose-700">
+                  <ShieldCheck className="h-4 w-4" />
+                  Prevention &amp; Early Detection
+                </span>
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                  Cervical Cancer Awareness
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  Learn about HPV vaccination, cervical screening, and signs that
+                  should be discussed with a healthcare professional.
+                </p>
+              </div>
+
+              <div className="grid items-start gap-5">
+                <div className="overflow-hidden rounded-2xl border border-rose-100 bg-slate-950 shadow-md">
+                  <div className="flex items-center gap-2 bg-white px-4 py-3">
+                    <Play className="h-4 w-4 fill-primary text-primary" />
+                    <h3 className="text-sm font-bold text-slate-800">
+                      Cervical Cancer Awareness Video
+                    </h3>
+                  </div>
+                  <video
+                    src="https://res.cloudinary.com/cmqbtzgw/video/upload/q_auto,w_1280/v1794464668/WhatsApp_Video_2026-10-29_at_12.28.56_PM_1.mp4"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full object-contain"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <div className="rounded-xl border border-rose-100 bg-white p-4 shadow-sm">
+                    <h3 className="text-sm font-bold text-slate-800">Know the basics</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      Most cervical cancers are linked to persistent infection with
+                      high-risk HPV. HPV vaccination and regular Pap or HPV screening
+                      can help prevent cancer or find precancerous changes early.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-rose-100 bg-white p-4 shadow-sm">
+                    <h3 className="text-sm font-bold text-slate-800">When to seek care</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      Early cervical cancer may have no symptoms. Unusual bleeding,
+                      persistent unusual discharge, or pelvic pain should be discussed
+                      with a healthcare professional.
+                    </p>
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-500">
+                    Screening recommendations depend on your health and local guidance.
+                    Ask a qualified clinician what is right for you.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 flex justify-center">
+                <Link href="/campaigns/education">
+                  <Button className="bg-rose-600 font-semibold text-white shadow-sm hover:bg-rose-700">
+                    Explore Cervical Cancer Education
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

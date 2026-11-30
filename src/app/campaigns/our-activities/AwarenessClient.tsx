@@ -55,6 +55,41 @@ const guests = [
   },
 ];
 
+type CancerMuktBharatVideo = {
+  id: string;
+  title: string;
+  role: string;
+};
+
+// Add YouTube video IDs here to show event highlights on the homepage.
+const cancerMuktBharatVideos: CancerMuktBharatVideo[] = [
+  {
+    id: "PO-EutVmyT0",
+    role: "Secretary-Dept. of Women & Child Development, Govt. of NCT of Delhi",
+    title: "Dr. Rashmi Singh, IAS ",
+  },
+  {
+    id: "svSJVlNoFrk",
+    role: " Convener, Cancer Mukt Bharat Abhiyan",
+    title: "Saket Mani Trivedi",
+  },
+  {
+    id: "kbQtQ8zch5I",
+    title: "Prof. Neena Pandey",
+    role: "Head, Department of Social Work, University of Delhi",
+  },
+  {
+    id: "Q38EcJUr7jg",
+    title: "Prof. Shashi Rani Dev",
+    role: "Associate Professor in the Department of Social Work (Delhi School of Social Work) at the University of Delhi.",
+  },
+  {
+    id: "RiuXgfM8VRw",
+    title: "Dr. Renu Kulshrestha",
+    role: "Executive Director, Khushi Centre for Rehabilitation & Research",
+  },
+];
+
 export default function DelhiUniversityCampaignPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-rose-50 via-white to-pink-50 text-slate-800">
@@ -117,6 +152,53 @@ export default function DelhiUniversityCampaignPage() {
       </section>
 
       <EventPhotoGallery />
+
+      {/* ─────────────── SECTION 1.5 : CAMPAIGN VOICES (YOUTUBE VIDEOS) ─────────────── */}
+      <section className="border-b border-pink-100 bg-gradient-to-b from-white to-rose-50/60 py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-3 py-1 text-xs font-bold text-pink-700">
+              Event Highlights
+            </span>
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Voices from the Campaign
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Watch brief messages from our distinguished guests and campaign
+              leaders speaking about the Cancer Mukt Bharat Abhiyan.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {cancerMuktBharatVideos.map((video) => (
+              <article
+                key={video.id}
+                className="group overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm transition hover:border-pink-300 hover:shadow-md"
+              >
+                <div className="relative aspect-video w-full bg-slate-900">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1`}
+                    title={video.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-heading text-base font-bold leading-snug text-slate-900">
+                    {video.title.trim()}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    {video.role.trim()}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ─────────────── SECTION 2 : GUESTS & PATRONS ─────────────── */}
       <section className="border-b border-pink-100 bg-gradient-to-b from-white to-pink-50/70 py-10 sm:py-14">

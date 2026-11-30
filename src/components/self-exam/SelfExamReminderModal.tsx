@@ -320,6 +320,45 @@ export default function SelfExamReminderModal() {
                   Maybe Later
                 </Button>
                   </div>
+
+                  <section className="space-y-3 border-t border-rose-100 pt-5">
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                        Cervical Cancer Awareness
+                      </h3>
+                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        Persistent infection with high-risk HPV causes most cervical cancers. HPV vaccination and regular Pap or HPV screening can help prevent cancer or detect precancerous changes early.
+                      </p>
+                    </div>
+
+                    <div className="overflow-hidden rounded-xl border border-rose-100 bg-slate-950">
+                      <video
+                        src="https://res.cloudinary.com/cmqbtzgw/video/upload/q_auto,w_1280/v1794464668/WhatsApp_Video_2026-10-29_at_12.28.56_PM_1.mp4"
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label="Cervical cancer awareness video"
+                        className="aspect-video w-full object-contain"
+                      />
+                    </div>
+
+                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      Early cervical cancer may have no symptoms. Unusual bleeding, persistent unusual discharge, or pelvic pain should be discussed with a healthcare professional. Ask a clinician which screening schedule is right for you.
+                    </p>
+
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        handleClose()
+                        router.push('/campaigns/education')
+                      }}
+                      className="w-full border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950/30"
+                    >
+                      Explore Cervical Cancer Education
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </section>
                 </div>
               </div>
             </div>
