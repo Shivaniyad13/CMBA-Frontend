@@ -9,9 +9,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
 
+    const frontendOrigin = new URL(req.url).origin;
     const res = await apiClient("/auth/forgot-password", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Frontend-Origin": frontendOrigin,
+      },
       body: JSON.stringify({ email }),
     });
 
