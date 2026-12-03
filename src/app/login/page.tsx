@@ -56,7 +56,7 @@ function LoginForm() {
             Welcome Back
           </CardTitle>
           <CardDescription>
-            Log in to manage your campaigns, donations, or certificates
+            Log in to manage your profile, campaigns, or certificates
           </CardDescription>
         </CardHeader>
 

@@ -8,7 +8,6 @@ const adminTabs = [
   { label: "Account Verifications", href: "/admin/registrations" },
   { label: "Volunteer Applications", href: "/admin/volunteers" },
   { label: "Webinar Management", href: "/admin/webinars" },
-  { label: "Donation Management", href: "/admin/donations" },
   { label: "Institution Memberships", href: "/admin/memberships" },
   { label: "Individual Members", href: "/admin/individual-members" },
   { label: "Partnerships", href: "/admin/partnerships" },

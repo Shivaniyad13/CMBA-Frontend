@@ -48,7 +48,7 @@ Phase 1 (PRD) aur Phase 2 (Base Setup & Auth) isiliye required the taki hum proj
 writeHeading('2. What problem does it solve? (Yeh Kya Problem Solve Karta Hai?)');
 doc.text(
   `* Scope Creep Se Bachata Hai: Client aur developers ko pehle se pata hota hai ki project me kya-kya banega.
-* Fraudulent Crowdfunding Se Bachata Hai: Base DB schema me direct hospital account integration aur NGO endorsements validation flows include kiye hain, taki patient ke naam par fake donations na uthaye ja sakein.
+* Role-Based Safety: Registration and verification flows help protect sensitive patient and clinical information.
 * Dynamic Profiles: Har role (Patient, Doctor, NGO) ke paas wahi options honge jo unke liye designed hain. Ek guest user sensitive administrative routes ya clinical panels access nahi kar payega.`,
   { align: 'justify' }
 );
@@ -105,7 +105,7 @@ doc.text(
 writeHeading('8. Technologies Used & Simplified Explanation');
 doc.text(
   `* Next.js 15: Ek Framework (Car Chassis). Yeh server-side rendering (SSR), client-side transitions, routes, aur API functions ko handle karta hai.
-* PostgreSQL: Ek Relational Database (Log Book/Warehouse). Hamare data (Users, Donations, Campaigns) ko tables me securely store karta hai.
+* PostgreSQL: Ek Relational Database (Log Book/Warehouse). Hamare data (Users, Campaigns, Webinars) ko tables me securely store karta hai.
 * Prisma v7: Ek ORM (Object-Relational Mapping) - Ek Translator. Hum JavaScript likhte hain, aur Prisma use SQL query me convert karke Postgres ko samjhata hai.
 * Auth.js v5: Security Guard. Cookies verify karke check karta hai ki user logged in hai ya nahi, aur check karke role allow karta hai.
 * Tailwind CSS v4: Paint and Style. Pre-coded utility class name attributes (flex, text-primary, p-8) provide karta hai.
@@ -175,7 +175,6 @@ doc.text(
   `* User (id, email, passwordHash, role) represents accounts.
 * Profile (userId, phone, docLicense, ngoRegNum) holds details. Every User has exactly ONE Profile (1-to-1 relationship).
 * Campaign (id, patientId, title, fundingGoal) has details. One User (Patient) can have multiple Campaigns (1-to-many relationship).
-* Donation (id, campaignId, donorId, amount) records money flow. Links many donations to one campaign (1-to-many) and many donations to one User (donor) (1-to-many).
 * Certificate (id, recipientId, verificationHash) records credentials earned by Volunteers (1-to-many relationship).`,
   { align: 'justify' }
 );
@@ -216,7 +215,7 @@ doc.text(
 
 writeHeading('17. Why PostgreSQL & Prisma? (Database Aur Translator Ka Choice)');
 doc.text(
-  `* PostgreSQL: A highly robust, open-source relational database. For monetary platforms, we need transactions safety (ACID compliance) so donations are never lost or double-debited. Postgres handles complex relational grids (Users -> Campaigns -> Donations) smoothly.
+  `  * PostgreSQL: A highly robust, open-source relational database. Postgres handles the platform's relational data for users, campaigns, webinars, and certificates.
 * Prisma: It provides complete TypeScript auto-completion. If we write a typo like 'user.eamil', Prisma compiler immediately errors before deployment. Migrations are managed cleanly.`,
   { align: 'justify' }
 );
@@ -232,8 +231,7 @@ doc.text(
 
 writeHeading('19. What has NOT been built yet? (Kya Baki Hai?)');
 doc.text(
-  `* Razorpay donation payment handlers & checkout APIs.
-* Cloudinary file upload logic (PDF bills, doctor verification sheets).
+  `* Cloudinary file upload logic (PDF bills, doctor verification sheets).
 * Asynchronous PDF certificate builder script containing QR verification graphics.
 * Campaign moderation pipeline (Super-admin verification consoles).`,
   { align: 'justify' }
@@ -249,7 +247,7 @@ doc.text(
 Overall Roadmap:
 - Phase 2: Setup & Authentication (Done).
 - Phase 3: CMS Awareness & BSE Guides.
-- Phase 4: Fundraising & Razorpay Integration.
+- Phase 4: Campaign and Partner Coordination.
 - Phase 5: QR PDF Certificate Engine.
 - Phase 6: Admin Dashboard Command Panels.
 - Phase 7: Polish, Audits, and Production Release.`,
@@ -258,12 +256,11 @@ Overall Roadmap:
 
 writeHeading('22. How the platform will work for everyone (Kaun Kaise Use Karega?)');
 doc.text(
-  `* Patients: Sign up, input details. Launch fundraiser campaign, request NGO endorsement, monitor donation counters. Request direct hospital disbursements.
+  `  * Patients: Sign up, input details. Launch a campaign, request NGO endorsement, and coordinate care with verified partners.
 * Doctors: Register, wait for Admin approval. Publish cancer check guidelines, schedule webinars, review medical sheets for patients.
 * Researchers: View statistics panels, read updates, check regional trends.
-* Donors: Search active endorsed campaigns, pay securely via Razorpay, obtain 80G tax benefits.
 * Volunteers: Complete awareness tests, attend webinars, download verified QR certificates.
-* Admins: command center controls: approve/reject Doctors, NGOs, Campaigns, process hospital payout clearances.`,
+* Admins: command center controls: approve/reject Doctors, NGOs, Campaigns, and manage platform content.`,
   { align: 'justify' }
 );
 

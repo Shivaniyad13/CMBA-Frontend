@@ -46,7 +46,6 @@ export default async function DashboardPage() {
   let registrations: any[] = [];
   let attendanceLogs: any[] = [];
   let certificates: any[] = [];
-  let userDonations: any[] = [];
 
   try {
     const res = await apiClient(
@@ -60,7 +59,6 @@ export default async function DashboardPage() {
       registrations = summary.registrations || [];
       attendanceLogs = summary.attendanceLogs || [];
       certificates = summary.certificates || [];
-      userDonations = summary.userDonations || [];
     }
   } catch (err) {
     console.error("Error fetching user dashboard summary from Express:", err);
@@ -252,10 +250,10 @@ export default async function DashboardPage() {
               actionType="camp"
             />
             <ActionCard
-              title="Fundraising Campaigns"
-              description="Co-sponsor local diagnostic checkups and treatments. Set up matching corporate donor channels or direct fundraising drives."
-              buttonText="Open Donation Portal"
-              actionType="donate"
+              title="Support Patients"
+              description="Visit the external support center to learn how to help patients and their families."
+              buttonText="Support Us"
+              actionType="support"
             />
           </div>
         </div>
@@ -384,9 +382,6 @@ export default async function DashboardPage() {
           <TabsTrigger value="certificates" className="font-bold text-xs py-2">
             <Award className="h-4 w-4" /> Certificates ({certificates.length})
           </TabsTrigger>
-          <TabsTrigger value="donations" className="font-bold text-xs py-2">
-            <Heart className="h-4 w-4" /> My Donations ({userDonations.length})
-          </TabsTrigger>
           <TabsTrigger value="attendance" className="font-bold text-xs py-2">
             <Activity className="h-4 w-4" /> Attendance Logs
           </TabsTrigger>
@@ -448,7 +443,7 @@ export default async function DashboardPage() {
             </CardHeader>
             <CardContent className="space-y-4 text-xs text-muted-foreground leading-relaxed">
               <p>
-                If you have issues verifying your doctor credentials, registering NGO registration certificates, or setting up Razorpay donations, please contact the Support Desk.
+                If you have issues verifying your doctor credentials or registering NGO registration certificates, please contact the Support Desk.
               </p>
               <p className="font-bold text-slate-800">
                 Support email: admin@cmba.in
@@ -574,84 +569,7 @@ export default async function DashboardPage() {
           </Card>
         </TabsContent>
 
-        {/* Tab: My Donations */}
-        <TabsContent value="donations">
-          <Card className="rounded-2xl border border-pink-50 shadow-sm">
-            <CardHeader>
-              <CardTitle>My Donation History</CardTitle>
-              <CardDescription>View your past direct contributions to Breast Cancer Awareness &amp; campaigns.</CardDescription>
-            </CardHeader>
-            <CardContent className="p-6">
-              {userDonations.length === 0 ? (
-                <div className="text-center py-10 space-y-3">
-                  <Heart className="h-10 w-10 text-pink-300 mx-auto" />
-                  <p className="text-xs text-slate-500 font-medium">You haven't made any donations yet.</p>
-                  <Link href="/donate">
-                    <Button className="bg-primary text-white font-bold text-xs rounded-xl px-4 py-2">
-                      Make a Donation
-                    </Button>
-                  </Link>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left text-slate-600 border-collapse min-w-[600px]">
-                    <thead>
-                      <tr className="border-b border-slate-200 text-[11px] text-slate-400 font-bold">
-                        <th className="py-2.5">Donation Type</th>
-                        <th className="py-2.5">Campaign Name</th>
-                        <th className="py-2.5">Amount</th>
-                        <th className="py-2.5">Payment ID</th>
-                        <th className="py-2.5">Status</th>
-                        <th className="py-2.5 text-right">Date</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 font-medium">
-                      {userDonations.map((d) => (
-                        <tr key={d.id} className="hover:bg-slate-50/50">
-                          <td className="py-3 font-bold text-slate-800">
-                            {d.campaignId ? (
-                              <span className="bg-cyan-50 text-cyan-700 border border-cyan-100 text-[11px] px-2 py-0.5 rounded-full font-bold">
-                                Campaign Donation
-                              </span>
-                            ) : (
-                              <span className="bg-purple-50 text-purple-700 border border-purple-100 text-[11px] px-2 py-0.5 rounded-full font-bold">
-                                General Donation
-                              </span>
-                            )}
-                          </td>
-                          <td className="py-3 font-semibold text-slate-800">
-                            {d.campaignId ? d.campaign?.title : "General Donation"}
-                          </td>
-                          <td className="py-3 font-bold text-slate-900">
-                            ₹{Number(d.amount).toLocaleString()}
-                          </td>
-                          <td className="py-3 font-mono text-[11px] text-slate-500">
-                            {d.paymentGatewayId}
-                          </td>
-                          <td className="py-3">
-                            <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${d.status === "SUCCESSFUL" || d.status === "COMPLETED"
-                              ? "bg-emerald-50 text-emerald-600 border border-emerald-100"
-                              : d.status === "PENDING"
-                                ? "bg-amber-50 text-amber-600 border border-amber-100"
-                                : "bg-red-50 text-red-600 border border-red-100"
-                              }`}>
-                              {d.status}
-                            </span>
-                          </td>
-                          <td className="py-3 text-right text-slate-400 text-[11px]">
-                            {new Date(d.createdAt).toLocaleDateString("en-US")}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* Tab 5: Alerts / Notifications */}
+        {/* Tab 4: Alerts / Notifications */}
         <TabsContent value="notifications">
           <Card className="rounded-2xl border border-pink-50 shadow-sm">
             <CardHeader>

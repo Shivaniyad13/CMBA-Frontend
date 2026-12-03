@@ -7,7 +7,7 @@ interface ActionCardProps {
   title: string;
   description: string;
   buttonText: string;
-  actionType: "camp" | "donate";
+  actionType: "camp" | "support";
 }
 
 export default function ActionCard({
@@ -22,8 +22,8 @@ export default function ActionCard({
         window.location.href = "mailto:breastcancermission3@gmail.com?subject=Awareness Camp Request";
         break;
 
-      case "donate":
-        window.location.href = "/donate";
+      case "support":
+        window.location.href = "https://support.khushicentre.in";
         break;
 
       default:

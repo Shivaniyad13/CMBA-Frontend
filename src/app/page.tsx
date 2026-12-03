@@ -88,7 +88,7 @@ export default function Home() {
                   </Button>
                 </Link>
 
-                <Link href="/donate" className="w-full sm:w-auto">
+                <Link href="https://support.khushicentre.in" className="w-full sm:w-auto">
                   <Button
                     size="lg"
                     variant="outline"

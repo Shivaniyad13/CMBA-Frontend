@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Menu,
   X,
   ChevronDown,
-  Ribbon,
   LogOut,
   LayoutDashboard
 } from "lucide-react";
@@ -68,9 +68,16 @@ export default function MobileMenu({ user, handleSignOut }: MobileMenuProps) {
           {/* Header */}
           <div className="flex items-center justify-between pb-6 border-b shrink-0" style={{ borderColor: "var(--color-pink-100)" }}>
             <Link href="/" onClick={closeMenu} className="flex items-center gap-1.5">
-              <Ribbon className="h-5 w-5 text-primary" />
-              <span className="font-heading text-base font-bold tracking-tight text-slate-900">
-                Cancer <span className="text-primary">Mission</span>
+              <Image
+                src="/logo.png"
+                alt="Cancer Mukt Bharat Abhiyan Logo"
+                width={40}
+                height={40}
+                className="h-8 w-8 object-contain"
+              />
+              <span className="font-heading flex flex-col leading-[1.1] text-sm font-bold tracking-tight">
+                <span className="text-primary">Cancer Mukt</span>
+                <span className="text-slate-900">Bharat Abhiyan</span>
               </span>
             </Link>
 
@@ -171,6 +178,14 @@ export default function MobileMenu({ user, handleSignOut }: MobileMenuProps) {
               )}
             </div>
 
+            <Link
+              href="https://support.khushicentre.in"
+              onClick={closeMenu}
+              className="block rounded-xl border border-pink-300 bg-pink-50/60 px-4 py-3 text-center text-base font-bold text-pink-700 transition-colors hover:bg-pink-100"
+            >
+              Support Us
+            </Link>
+
             {/* About Us */}
             <Link
               href="/about"
@@ -230,11 +245,6 @@ export default function MobileMenu({ user, handleSignOut }: MobileMenuProps) {
                     </Button>
                   </Link>
                 </div>
-                <Link href="/donate" onClick={closeMenu} className="w-full">
-                  <Button className="w-full h-11 text-sm bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl border-0 shadow-md shadow-pink-600/20">
-                    Donate Now
-                  </Button>
-                </Link>
               </div>
             )}
           </div>

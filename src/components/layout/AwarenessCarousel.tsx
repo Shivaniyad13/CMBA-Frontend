@@ -94,7 +94,7 @@ export default function AwarenessCarousel() {
       title: "Verified Crowdfunding Channels",
       subtitle: "Direct Support for Cancer Patient Care",
       description:
-        "Ensuring 100% financial transparency. Donations flow directly to partner hospitals to support active chemotherapy and surgery bills.",
+        "Connect with our trusted external support center to learn how to help patients with active treatment needs.",
       icon: <Heart className="h-4 w-4 text-primary" />,
     },
     {

@@ -1962,7 +1962,7 @@ export default function VolunteersClient({
             >
               Become a Volunteer
             </Button>
-            <Link href="/donate" className="w-full sm:w-auto">
+            <Link href="https://support.khushicentre.in" className="w-full sm:w-auto">
               <Button
                 variant="outline"
                 className="w-full sm:w-auto border-white/40 bg-white/10 hover:bg-white/20 text-white font-bold rounded-lg py-5 px-6 transition-all text-sm cursor-pointer"

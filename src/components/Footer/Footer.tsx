@@ -54,7 +54,7 @@ const YoutubeIcon = ({ className }: { className?: string }) => (
 );
 
 const quickLinks = [
-  { label: "Support Patients", href: "/donate" },
+  { label: "Support Patients", href: "https://support.khushicentre.in" },
   { label: "Webinars", href: "/webinars" },
   { label: "About", href: "/about" },
   { label: "Self-Examination Guide", href: "/learn/bse-guide" },

@@ -40,12 +40,3 @@ export const VerificationStatus = {
   REJECTED: "REJECTED",
 } as const;
 
-export type DonationStatus = "PENDING" | "SUCCESSFUL" | "COMPLETED" | "FAILED" | "REFUNDED";
-
-export const DonationStatus = {
-  PENDING: "PENDING",
-  SUCCESSFUL: "SUCCESSFUL",
-  COMPLETED: "COMPLETED",
-  FAILED: "FAILED",
-  REFUNDED: "REFUNDED",
-} as const;

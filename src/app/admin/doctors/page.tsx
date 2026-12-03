@@ -48,9 +48,6 @@ export default async function AdminDoctorsPage() {
         <Link href="/admin/webinars" className="text-slate-500 hover:text-primary transition-colors">
           Webinar Management
         </Link>
-        <Link href="/admin/donations" className="text-slate-500 hover:text-primary transition-colors">
-          Donation Management
-        </Link>
         <Link href="/admin/memberships" className="text-slate-500 hover:text-primary transition-colors">
           Institution Memberships
         </Link>

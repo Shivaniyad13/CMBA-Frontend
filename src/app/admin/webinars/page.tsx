@@ -47,9 +47,6 @@ export default async function AdminWebinarsPage() {
           Webinar Management
         </Link>
 
-        <Link href="/admin/donations" className="text-slate-500 hover:text-primary transition-colors">
-          Donation Management
-        </Link>
         <Link href="/admin/memberships" className="text-slate-500 hover:text-primary transition-colors">
           Institution Memberships
         </Link>
