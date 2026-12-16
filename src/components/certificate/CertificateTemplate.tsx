@@ -15,13 +15,13 @@ export default function CertificateTemplate({
   userName,
   certificateId,
   date,
-  quizName = "Breast Cancer Awareness Quiz",
+  quizName = "CMBA-QUIZ",
   className = "",
 }: CertificateTemplateProps) {
   return (
-    <div className={`w-full flex justify-center items-center ${className}`}>
+    <div className={`certificate-template w-full flex justify-center items-center ${className}`}>
       {/* Outer Aspect Ratio Wrapper for A4 Landscape (1.414:1 ratio) */}
-      <div className="relative w-full max-w-[1000px] aspect-[1.414/1] bg-gradient-to-br from-[#fffbfa] via-[#ffffff] to-[#fff5f7] rounded-sm shadow-2xl overflow-hidden border border-pink-100 flex flex-col justify-between p-6 sm:p-10 md:p-12 text-slate-800 select-none">
+      <div className="certificate-template__outer relative w-full max-w-[1000px] aspect-[1.414/1] bg-gradient-to-br from-[#fffbfa] via-[#ffffff] to-[#fff5f7] rounded-sm shadow-2xl overflow-hidden border border-pink-100 flex flex-col justify-between p-6 sm:p-10 md:p-12 text-slate-800 select-none">
         
         {/* Decorative Wavy Side Ribbons / Borders */}
         <div className="absolute top-0 bottom-0 left-0 w-3 md:w-5 bg-gradient-to-b from-[#fce7f3] via-[#f472b6] to-[#db2777] opacity-60 rounded-r-md pointer-events-none" />
@@ -60,55 +60,17 @@ export default function CertificateTemplate({
           <circle cx="10" cy="10" r="4" fill="currentColor" />
         </svg>
 
-        {/* Left Artwork: Pink Ribbon + Female Silhouette Line Art */}
-        <div className="absolute left-6 top-1/2 -translate-y-1/2 w-[18%] opacity-85 pointer-events-none hidden sm:block">
-          <svg viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto drop-shadow-md">
-            {/* Ribbons loops */}
-            <path d="M60 220 C40 140 80 40 110 50 C140 60 110 160 150 240 C165 270 180 300 180 300 L140 300 C140 300 115 250 105 230 C95 210 70 230 60 220 Z" fill="url(#pink_ribbon_grad_1)" />
-            <path d="M110 50 C80 40 40 140 60 220 L20 280 L60 280 C60 280 80 230 100 170 C120 110 140 60 110 50 Z" fill="url(#pink_ribbon_grad_2)" opacity="0.9" />
-            {/* Female silhouette overlay */}
-            <path d="M130 90 C120 70 100 65 95 85 C90 105 110 130 100 160 C90 190 70 200 80 240" stroke="#f43f5e" strokeWidth="2" strokeDasharray="3 3" />
-            <defs>
-              <linearGradient id="pink_ribbon_grad_1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fb7185" />
-                <stop offset="50%" stopColor="#e11d48" />
-                <stop offset="100%" stopColor="#9f1239" />
-              </linearGradient>
-              <linearGradient id="pink_ribbon_grad_2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#f472b6" />
-                <stop offset="100%" stopColor="#be185d" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-
-        {/* Right Artwork: Line-art Woman with Butterflies */}
-        <div className="absolute right-6 top-1/2 -translate-y-1/2 w-[18%] opacity-80 pointer-events-none hidden sm:block">
-          <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
-            {/* Woman Profile Line Art */}
-            <path d="M100 60 C120 50 140 70 135 90 C130 110 115 120 120 140 C125 160 145 180 140 220 C135 260 100 280 80 290" stroke="#f472b6" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M125 80 C135 78 145 85 142 98 C140 110 128 118 132 135" stroke="#ec4899" strokeWidth="1.5" />
-            {/* Butterflies */}
-            <path d="M50 80 C40 70 30 75 40 85 C30 95 40 100 50 90 C60 100 70 95 60 85 C70 75 60 70 50 80 Z" fill="#f472b6" opacity="0.7" />
-            <path d="M160 50 C153 42 145 46 153 54 C145 62 153 66 160 58 C168 66 176 62 168 54 C176 46 168 42 160 50 Z" fill="#ec4899" opacity="0.6" />
-            <path d="M30 160 C25 153 19 156 25 162 C19 168 25 171 30 165 C35 171 41 168 35 162 C41 156 35 153 30 160 Z" fill="#f43f5e" opacity="0.6" />
-          </svg>
-        </div>
-
         {/* MAIN CONTENT AREA */}
         <div className="relative z-10 flex flex-col justify-between h-full space-y-3 sm:space-y-4">
           
           {/* TOP HEADER: LOGOS & SLOGAN */}
           <div className="flex items-center justify-between border-b border-pink-100/60 pb-3 sm:pb-4">
-            {/* Top Left Logo: GRS India Group */}
+            {/* Top Left Brand */}
             <div className="flex items-center gap-2">
-              <div className="relative w-28 sm:w-36 h-10 sm:h-12">
-                <Image
-                  src="/images/grs-group-logo.jpg"
-                  alt="GRS India Group"
-                  fill
-                  className="object-contain object-left"
-                />
+              <div className="w-28 sm:w-36 h-10 sm:h-12 flex items-center justify-start">
+                <span className="text-[10px] sm:text-sm md:text-base font-bold tracking-[0.12em] text-[#be185d]">
+                  CMBA-QUIZ
+                </span>
               </div>
             </div>
 
@@ -142,7 +104,7 @@ export default function CertificateTemplate({
           </div>
 
           {/* CENTER TITLE & RECIPIENT SECTION */}
-          <div className="flex flex-col items-center text-center my-auto space-y-2 sm:space-y-3">
+          <div className="certificate-template__center flex flex-col items-center text-center my-auto space-y-2 sm:space-y-3">
             
             {/* Title: CERTIFICATE */}
             <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-widest text-[#8b1c43] uppercase drop-shadow-xs">
@@ -190,67 +152,48 @@ export default function CertificateTemplate({
             </h2>
 
             {/* DESCRIPTIVE BODY TEXT */}
-            <p className="text-[10px] sm:text-xs md:text-sm text-slate-600 max-w-xl leading-relaxed px-4">
+            <p className="certificate-template__body-copy text-[10px] sm:text-xs md:text-sm text-slate-600 max-w-xl leading-relaxed px-4">
               Your participation demonstrates your commitment to spreading awareness, promoting early detection, and supporting breast cancer education.
             </p>
-            <p className="text-[10px] sm:text-xs font-semibold text-[#be185d] pt-0.5">
+            <p className="certificate-template__body-copy text-[10px] sm:text-xs font-semibold text-[#be185d] pt-0.5">
               Thank you for contributing to a healthier and more informed community.
             </p>
           </div>
 
-          {/* SIGNATURES & CENTRAL GOLD SEAL BADGE */}
-          <div className="grid grid-cols-3 items-end pt-3 sm:pt-4 border-t border-pink-100/60">
+          {/* SIGNATURES */}
+          <div className="certificate-template__signatures grid grid-cols-2 items-end pt-3 sm:pt-4 border-t border-pink-100/60">
             
-            {/* Left Signature: Santosh Aggarwal */}
+            {/* Left Signature */}
             <div className="flex flex-col items-center text-center">
               {/* Simulated Signature Graphics */}
               <div className="h-8 sm:h-10 flex items-center justify-center">
                 <span className="font-serif italic text-lg sm:text-xl font-bold text-slate-800 tracking-tighter transform -rotate-3">
-                  S. Aggarwal
+                  Renu
                 </span>
               </div>
               <div className="w-28 sm:w-36 h-[1px] bg-slate-300 my-1" />
               <span className="text-[10px] sm:text-xs font-bold text-slate-800 tracking-wider uppercase">
-                Santosh Aggarwal
+                Dr. Renu Kushestha
               </span>
               <span className="text-[9px] sm:text-[10px] text-slate-500 font-medium">
-                Chairman, GRS India Group
+                Executive Director
               </span>
             </div>
 
-            {/* Center Metallic Gold Circular Seal Badge */}
-            <div className="flex justify-center items-center">
-              <div className="relative w-14 sm:w-20 h-14 sm:h-20 rounded-full bg-gradient-to-tr from-[#9a7b2c] via-[#f5d77f] to-[#b8860b] p-1 shadow-lg flex items-center justify-center border border-[#785b18]">
-                {/* Serrated Edge Ring */}
-                <div className="w-full h-full rounded-full border-2 border-dashed border-[#785b18]/60 bg-gradient-to-br from-[#fef08a] via-[#eab308] to-[#ca8a04] flex flex-col items-center justify-center text-center p-1 shadow-inner">
-                  <span className="text-[7px] sm:text-[9px] font-bold tracking-tighter text-[#713f12] uppercase leading-none">
-                    GRS
-                  </span>
-                  <span className="text-[6px] sm:text-[7px] font-bold text-[#854d0e] uppercase leading-tight">
-                    INDIA GROUP
-                  </span>
-                  <div className="w-6 h-[1px] bg-[#854d0e] my-0.5" />
-                  <span className="text-[5px] sm:text-[6px] font-semibold text-[#a16207] uppercase">
-                    SEAL OF EXCELLENCE
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Signature: Khushi Centre */}
+            {/* Right Signature */}
             <div className="flex flex-col items-center text-center">
               {/* Simulated Signature Graphics */}
               <div className="h-8 sm:h-10 flex items-center justify-center">
                 <span className="font-serif italic text-lg sm:text-xl font-bold text-slate-800 tracking-tighter transform rotate-2">
-                  Dr. Khushi
+                  Saket
                 </span>
               </div>
               <div className="w-28 sm:w-36 h-[1px] bg-slate-300 my-1" />
               <span className="text-[10px] sm:text-xs font-bold text-slate-800 tracking-wider uppercase">
-                Khushi Centre
+                Saket Mani Trivedi
               </span>
               <span className="text-[9px] sm:text-[10px] text-slate-500 font-medium">
-                For Rehabilitation & Research
+                Cancer Ambassador
               </span>
             </div>
           </div>

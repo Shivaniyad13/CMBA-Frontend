@@ -5,8 +5,8 @@ import { generateQuizCertificateAction } from "@/app/actions/quiz";
 import CertificateTemplate from "@/components/certificate/CertificateTemplate";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { 
-  Award, Ribbon, CheckCircle2, XCircle, ChevronRight, RotateCcw, 
+import {
+  Award, CheckCircle2, XCircle, ChevronRight, RotateCcw,
   Download, ExternalLink, ShieldCheck, HeartHandshake, Loader2 
 } from "lucide-react";
 import Link from "next/link";
@@ -192,20 +192,21 @@ export default function QuizClient({ user }: QuizClientProps) {
     try {
       const res = await generateQuizCertificateAction(score);
       setCertResult(res);
-    } catch (e: any) {
-      setCertResult({ success: false, error: e.message || "An unexpected error occurred." });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "An unexpected error occurred.";
+      setCertResult({ success: false, error: message });
     } finally {
       setIsGenerating(false);
     }
   };
 
   return (
-    <div className="min-h-[85vh] bg-gradient-to-tr from-pink-50 via-white to-rose-50/30 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[85vh] overflow-hidden bg-gradient-to-tr from-pink-50 via-white to-rose-50/30 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       {/* Background blobs */}
       <div className="absolute top-20 right-10 w-64 h-64 bg-pink-300/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-64 h-64 bg-rose-300/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-2xl w-full relative">
+      <div className="max-w-4xl w-full relative">
         
         {/* START SCREEN */}
         {screen === "start" && (
@@ -234,7 +235,7 @@ export default function QuizClient({ user }: QuizClientProps) {
                   <li>Total Questions: <strong>10 Multiple Choice Questions</strong>.</li>
                   <li>No time limit per question—read and evaluate carefully.</li>
                   <li>Passing Grade: <strong>80% (at least 8 correct answers)</strong>.</li>
-                  <li>Reward: Access to a downloadable, QR-verified <strong>Certificate of Quiz Excellence</strong> securely signed by GRS & partners.</li>
+                  <li>Reward: Access to a downloadable, QR-verified <strong>Certificate of Quiz Excellence</strong> securely signed by CMBA & partners.</li>
                 </ul>
               </div>
 
@@ -424,8 +425,9 @@ export default function QuizClient({ user }: QuizClientProps) {
                         <div className="my-3 overflow-hidden rounded-xl border border-pink-200/80 shadow-md">
                           <CertificateTemplate
                             userName={user.name || user.email || "Participant"}
-                            certificateId={certResult.certificateNumber || "GRS-QUIZ-CERT"}
+                            certificateId={certResult.certificateNumber || "cmba-quiz-45129"}
                             date={new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" })}
+                            quizName="CMBA-QUIZ"
                           />
                         </div>
 

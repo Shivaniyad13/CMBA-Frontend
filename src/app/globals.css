@@ -2,6 +2,26 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+.certificate-template {
+  container-name: certificate;
+  container-type: inline-size;
+}
+
+@container certificate (max-width: 500px) {
+  .certificate-template__outer {
+    padding: 0.75rem;
+  }
+
+  .certificate-template__center {
+    gap: 0.25rem;
+  }
+
+  .certificate-template__body-copy,
+  .certificate-template__signatures {
+    display: none;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /* ==========================================================

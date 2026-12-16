@@ -53,7 +53,7 @@ export default async function VerifyWebinarCertificatePage({ params }: VerifyPag
                 Authentic Certificate Verified
               </h1>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-widest">
-                GRS Certified
+                CMBA Certified
               </span>
             </div>
 
@@ -102,7 +102,9 @@ export default async function VerifyWebinarCertificatePage({ params }: VerifyPag
                   <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Lead Instructor / Speaker</p>
                   <div className="flex items-center gap-2 mt-1">
                     <User className="h-5 w-5 text-pink-500 shrink-0" />
-                    <p className="text-sm font-semibold text-slate-700">{cert.speakerName || "GRS Medical Expert"}</p>
+                    <p className="text-sm font-semibold text-slate-700">
+                      {(cert.speakerName || "CMBA Medical Expert").replace(/GRS/g, "CMBA")}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -120,7 +122,7 @@ export default async function VerifyWebinarCertificatePage({ params }: VerifyPag
             {/* Strategic Partners Logos & Download link */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-pink-100/50">
               <div className="flex items-center gap-4">
-                <div className="px-3 py-1.5 bg-pink-100 text-pink-700 rounded font-bold text-xs">GRS</div>
+                <div className="px-3 py-1.5 bg-pink-100 text-pink-700 rounded font-bold text-xs">CMBA</div>
                 <div className="px-3 py-1.5 bg-blue-100 text-blue-700 rounded font-bold text-xs">KHUSHI CENTRE</div>
               </div>
               <div className="flex gap-3">
@@ -154,7 +156,7 @@ export default async function VerifyWebinarCertificatePage({ params }: VerifyPag
 
             <div className="bg-red-50/50 border border-red-100 rounded-2xl p-6 text-sm text-red-800 text-center leading-relaxed">
               We were unable to locate a valid certificate record matching ID <strong className="font-mono bg-white px-2 py-0.5 rounded border border-red-200/50 text-red-900">{id}</strong> in our database. 
-              This could mean the certificate has been modified, revoked, or is a draft that hasn't been officially issued.
+              This could mean the certificate has been modified, revoked, or is a draft that hasn&apos;t been officially issued.
             </div>
 
             <div className="flex justify-center gap-3 pt-4">
