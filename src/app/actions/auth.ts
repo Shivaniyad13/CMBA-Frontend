@@ -44,7 +44,9 @@ export async function loginUserAction(email: string, password: string) {
     const resData = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      return { error: resData.message || resData.error || "Invalid email address or password." };
+      return {
+        error: resData.message || resData.error || "The email address or password is incorrect. Please check both and try again.",
+      };
     }
 
     const token = resData.data?.token;

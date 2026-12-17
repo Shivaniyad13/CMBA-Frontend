@@ -34,7 +34,7 @@ function LoginForm() {
       setLoading(false);
 
       if (res?.error) {
-        setError(res.error || "Invalid email address or password.");
+        setError(res.error || "The email address or password is incorrect. Please check both and try again.");
       } else {
         router.push(callbackUrl);
         router.refresh();
