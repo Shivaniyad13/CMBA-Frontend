@@ -427,7 +427,6 @@ export default function QuizClient({ user }: QuizClientProps) {
                             userName={user.name || user.email || "Participant"}
                             certificateId={certResult.certificateNumber || "cmba-quiz-45129"}
                             date={new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" })}
-                            quizName="CMBA-QUIZ"
                           />
                         </div>
 
