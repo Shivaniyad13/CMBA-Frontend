@@ -189,6 +189,9 @@ export default function WebinarsGrid({ webinars, currentUser }: WebinarsGridProp
               const duration = formatDurationHumanReadable(
                 calculateWebinarDurationMinutes(webinar.startTime, webinar.endTime)
               );
+              const location = [webinar.venue, webinar.city, webinar.state, webinar.country]
+                .filter(Boolean)
+                .join(", ");
 
               return (
                 <motion.div
@@ -332,15 +335,6 @@ export default function WebinarsGrid({ webinars, currentUser }: WebinarsGridProp
                             <span className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-slate-100 text-slate-500 border border-slate-200 font-bold rounded-xl text-xs select-none flex-1 text-center">
                               Ended
                             </span>
-                          ) : activeTab === "live" && webinar.liveLink && !isRegistered ? (
-                            <a
-                              href={webinar.liveLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex-1 inline-flex items-center justify-center bg-primary hover:bg-primary/95 text-white rounded-xl text-xs font-bold py-2.5 h-auto"
-                            >
-                              Open Live Webinar
-                            </a>
                           ) : isRegistered ? (
                             <Link href={activeTab === "live" ? `/webinars/${webinar.id}/join` : `/dashboard`} className="flex-1">
                               <Button 
@@ -353,6 +347,9 @@ export default function WebinarsGrid({ webinars, currentUser }: WebinarsGridProp
                             <WebinarRegisterButton
                               webinarId={webinar.id}
                               webinarTitle={webinar.title}
+                              webinarDate={dateStr}
+                              webinarTime={`${startTimeStr} - ${endTimeStr}`}
+                              location={location}
                               currentUser={currentUser}
                               buttonText={activeTab === "live" ? "Register & Join" : "Register Now"}
                               className="flex-1 bg-primary hover:bg-primary/95 text-white font-bold rounded-xl text-xs py-2.5 h-auto shadow-sm"

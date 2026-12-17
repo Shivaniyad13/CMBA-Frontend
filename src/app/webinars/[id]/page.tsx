@@ -272,6 +272,11 @@ export default async function WebinarDetailsPage({ params }: WebinarDetailsPageP
             <WebinarJoinWidget
               webinarId={webinar.id}
               webinarTitle={webinar.title}
+              webinarDate={fullDateStr}
+              webinarTime={`${startTimeStr} - ${endTimeStr}`}
+              location={[webinar.venue, webinar.city, webinar.state, webinar.country]
+                .filter(Boolean)
+                .join(", ")}
               platformLiveLinks={platformLiveLinks}
               startTimeStr={startDateTime.toISOString()}
               endTimeStr={endDateTime.toISOString()}

@@ -393,22 +393,46 @@ export default function AdminWebinarDashboard({ webinars }: AdminWebinarDashboar
       return;
     }
 
-    const headers = ["Attendee Name", "Attendee Email", "Phone", "Gender", "Age", "City", "State", "Occupation", "Registration Date"];
-    const rows = webinar.registrations.map((r: any) => [
-      `"${r.name || r.user.name || 'Participant'}"`,
-      `"${r.email || r.user.email}"`,
-      `"${r.phone || 'N/A'}"`,
-      `"${r.gender || 'N/A'}"`,
-      `"${r.age || 'N/A'}"`,
-      `"${r.city || 'N/A'}"`,
-      `"${r.state || 'N/A'}"`,
-      `"${r.occupation || 'N/A'}"`,
-      `"${new Date(r.registeredAt).toLocaleString()}"`
-    ]);
+    const headers = [
+      "Attendee Name", "Attendee Email", "Account Name", "Account Email",
+      "Phone", "Gender", "Age", "City", "State",
+      "Occupation", "Emergency Contact", "Reason", "Registration Date", "Registration Status",
+      "Attendance", "Attendance Status", "Attendance Minutes", "Attendance Percentage",
+      "Certificate Eligible", "Feedback", "Rating",
+    ];
+    const csvCell = (value: unknown) => `"${String(value ?? "N/A").replace(/"/g, '""')}"`;
+    const rows = webinar.registrations.map((registration: any) => {
+      const attendance = webinar.attendance?.find(
+        (record: any) => record.userId === registration.userId
+      );
 
-    const csvContent = "data:text/csv;charset=utf-8,"
-      + [headers.join(","), ...rows.map((e: any) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
+      return [
+        registration.name || registration.user?.name || "Participant",
+        registration.email || registration.user?.email || "N/A",
+        registration.user?.name,
+        registration.user?.email,
+        registration.phone,
+        registration.gender,
+        registration.age || "N/A",
+        registration.city,
+        registration.state,
+        registration.occupation,
+        registration.emergencyContact,
+        registration.reason,
+        new Date(registration.registeredAt).toLocaleString(),
+        registration.status || "Registered",
+        attendance ? "Joined" : "Not attended",
+        attendance?.status || "N/A",
+        attendance?.durationMinutes?.toFixed(1) || "0.0",
+        attendance?.attendancePercentage?.toFixed(0) || "0",
+        attendance?.certificateEligible ? "Yes" : "No",
+        registration.feedback,
+        registration.rating,
+      ].map(csvCell).join(",");
+    });
+
+    const csvContent = [headers.map(csvCell).join(","), ...rows].join("\r\n");
+    const encodedUri = `data:text/csv;charset=utf-8,${encodeURIComponent(csvContent)}`;
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
     link.setAttribute("download", `${webinar.title.replace(/\s+/g, "_")}_RSVP.csv`);
@@ -715,9 +739,13 @@ export default function AdminWebinarDashboard({ webinars }: AdminWebinarDashboar
                               <tr className="bg-slate-50 text-[10px] text-slate-400 uppercase font-bold border-b border-slate-100">
                                 <th className="p-3">Attendee Name</th>
                                 <th className="p-3">Email Address</th>
+                                <th className="p-3">Registration Data</th>
+                                <th className="p-3">Registered</th>
+                                <th className="p-3">Registration Status</th>
+                                <th className="p-3">Attendance</th>
                                 <th className="p-3">Logged Stay</th>
                                 <th className="p-3">Credits %</th>
-                                <th className="p-3 text-center">Status</th>
+                                <th className="p-3 text-center">Certificate</th>
                                 <th className="p-3">Manual Override (Mins)</th>
                                 <th className="p-3 text-right">Actions</th>
                               </tr>
@@ -729,11 +757,46 @@ export default function AdminWebinarDashboard({ webinars }: AdminWebinarDashboar
                                 const stayedMins = att ? att.durationMinutes.toFixed(1) : "0.0";
                                 const percent = att ? att.attendancePercentage.toFixed(0) : "0";
                                 const isEligible = att ? att.certificateEligible : false;
+                                const formFields = [
+                                  { label: "Account name", value: reg.user?.name },
+                                  { label: "Account email", value: reg.user?.email },
+                                  { label: "Phone", value: reg.phone },
+                                  { label: "Age", value: reg.age || "" },
+                                  { label: "Gender", value: reg.gender },
+                                  { label: "City", value: reg.city },
+                                  { label: "State", value: reg.state },
+                                  { label: "Occupation", value: reg.occupation },
+                                  { label: "Emergency contact", value: reg.emergencyContact },
+                                  { label: "Reason", value: reg.reason },
+                                  { label: "Feedback", value: reg.feedback },
+                                  { label: "Rating", value: reg.rating || "" },
+                                ];
 
                                 return (
                                   <tr key={reg.id} className="hover:bg-slate-50/50">
-                                    <td className="p-3 font-bold text-slate-800">{reg.name || reg.user.name || "Participant"}</td>
-                                    <td className="p-3 font-mono text-slate-500">{reg.email || reg.user.email}</td>
+                                    <td className="p-3 font-bold text-slate-800">{reg.name || reg.user?.name || "Participant"}</td>
+                                    <td className="p-3 font-mono text-slate-500">{reg.email || reg.user?.email || "—"}</td>
+                                    <td className="p-3 align-top">
+                                      <details className="min-w-[220px]">
+                                        <summary className="cursor-pointer font-bold text-primary">View submitted form</summary>
+                                        <dl className="mt-2 grid min-w-[320px] grid-cols-2 gap-x-4 gap-y-2 rounded-lg bg-slate-50 p-3">
+                                          {formFields.map(({ label, value }) => (
+                                            <div key={label} className="min-w-0">
+                                              <dt className="text-[9px] uppercase text-slate-400">{label}</dt>
+                                              <dd className="break-words text-slate-700">{value || "—"}</dd>
+                                            </div>
+                                          ))}
+                                        </dl>
+                                      </details>
+                                    </td>
+                                    <td className="p-3 whitespace-nowrap">{new Date(reg.registeredAt).toLocaleString()}</td>
+                                    <td className="p-3">{reg.status || "Registered"}</td>
+                                    <td className="p-3">
+                                      <span className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${att ? "bg-emerald-50 text-emerald-700" : "bg-slate-50 text-slate-500"}`}>
+                                        {att ? "Joined" : "Not attended"}
+                                      </span>
+                                      {att?.status && <div className="mt-1 text-[9px] text-slate-500">{att.status}</div>}
+                                    </td>
                                     <td className="p-3 font-mono">{stayedMins} mins</td>
                                     <td className="p-3 font-mono font-bold text-slate-700">{percent}%</td>
                                     <td className="p-3 text-center">

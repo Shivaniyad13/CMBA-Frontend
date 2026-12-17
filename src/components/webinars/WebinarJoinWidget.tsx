@@ -15,6 +15,9 @@ interface WebinarLiveLink {
 interface WebinarJoinWidgetProps {
   webinarId: string;
   webinarTitle: string;
+  webinarDate?: string;
+  webinarTime?: string;
+  location?: string;
   liveLink?: string | null;
   platformLiveLinks?: WebinarLiveLink[];
   startTimeStr: string;
@@ -32,6 +35,9 @@ interface WebinarJoinWidgetProps {
 export default function WebinarJoinWidget({
   webinarId,
   webinarTitle,
+  webinarDate,
+  webinarTime,
+  location,
   liveLink,
   platformLiveLinks = [],
   startTimeStr,
@@ -131,71 +137,33 @@ export default function WebinarJoinWidget({
 
   // Not registered
   if (!isRegistered && !isPast) {
-    if (isLive) {
-      return (
-        <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 text-center space-y-4 shadow-sm">
-          <div className="flex justify-center text-emerald-500">
-            <Video className="h-10 w-10 stroke-[1.5]" />
-          </div>
-
-          <div>
-            <h3 className="font-heading text-lg font-bold text-emerald-800">
-              Webinar is Live!
-            </h3>
-
-            <p className="text-xs text-emerald-600 mt-1 max-w-sm mx-auto">
-              Registration is closed while this webinar is live.
-            </p>
-          </div>
-
-          {availableLinks.length > 0 ? (
-            <div className="space-y-2">
-              {availableLinks.map((link, index) => (
-                <a
-                  key={`${link.url}-${index}`}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-md transition-colors hover:bg-emerald-700"
-                >
-                  <Video className="h-4 w-4" />
-                  Join {link.platform}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs font-semibold text-slate-500">
-              The live stream link is not available yet.
-            </p>
-          )}
-        </div>
-      );
-    }
-
     return (
-      <div className="bg-pink-50/50 border border-pink-100 rounded-2xl p-6 text-center space-y-4 shadow-sm">
-        <div className="flex justify-center text-primary">
-          <Clock className="h-10 w-10 stroke-[1.5]" />
+      <div className={`border rounded-2xl p-6 text-center space-y-4 shadow-sm ${isLive ? "bg-emerald-50 border-emerald-100" : "bg-pink-50/50 border-pink-100"}`}>
+        <div className={`flex justify-center ${isLive ? "text-emerald-500" : "text-primary"}`}>
+          {isLive ? <Video className="h-10 w-10 stroke-[1.5]" /> : <Clock className="h-10 w-10 stroke-[1.5]" />}
         </div>
 
         <div>
-          <h3 className="font-heading text-lg font-bold text-slate-800">
-            Secure Your Slot
+          <h3 className={`font-heading text-lg font-bold ${isLive ? "text-emerald-800" : "text-slate-800"}`}>
+            {isLive ? "Webinar is Live!" : "Secure Your Slot"}
           </h3>
 
-          <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-            You are not registered for this webinar yet. Reserve your seat now
-            to get details and attendance access.
+          <p className={`text-xs mt-1 max-w-sm mx-auto ${isLive ? "text-emerald-700" : "text-muted-foreground"}`}>
+            {isLive
+              ? "Register now to access the tracked webinar join link and record your attendance."
+              : "You are not registered for this webinar yet. Reserve your seat now to get details and attendance access."}
           </p>
         </div>
 
         <WebinarRegisterButton
           webinarId={webinarId}
           webinarTitle={webinarTitle}
+          webinarDate={webinarDate}
+          webinarTime={webinarTime}
+          location={location}
           currentUser={currentUser}
-          buttonText="Register Now"
-          className="w-full bg-primary hover:bg-primary/95 text-white font-bold rounded-xl transition-all shadow-sm py-2.5 h-auto text-xs"
+          buttonText={isLive ? "Register & Join" : "Register Now"}
+          className={`w-full text-white font-bold rounded-xl transition-all shadow-sm py-2.5 h-auto text-xs ${isLive ? "bg-emerald-600 hover:bg-emerald-700" : "bg-primary hover:bg-primary/95"}`}
         />
       </div>
     );
@@ -225,6 +193,9 @@ export default function WebinarJoinWidget({
         <WebinarRegisterButton
           webinarId={webinarId}
           webinarTitle={webinarTitle}
+          webinarDate={webinarDate}
+          webinarTime={webinarTime}
+          location={location}
           currentUser={currentUser}
           buttonText="Register Now"
           className="w-full bg-primary hover:bg-primary/95 text-white font-bold rounded-xl transition-all shadow-sm py-2.5 h-auto text-xs"

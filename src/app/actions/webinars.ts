@@ -316,7 +316,7 @@ export async function uploadMaterialsAction(id: string, materialsUrl: string) {
 // Register for Webinar
 export async function registerForWebinarAction(
   webinarId: string,
-  formData?: {
+  formData: {
     name: string;
     email: string;
     phone: string;
@@ -329,13 +329,12 @@ export async function registerForWebinarAction(
     reason: string;
   }
 ) {
-  const user = await requireUser();
+  await requireUser();
 
   const res = await apiClient("/webinars/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      userId: user.id,
       webinarId,
       ...formData,
     }),
@@ -404,12 +403,12 @@ export async function sendReminderAction(webinarId: string) {
 
 // User Joins Meeting Room - Attendance Start
 export async function joinWebinarAction(webinarId: string) {
-  const user = await requireUser();
+  await requireUser();
 
   const res = await apiClient("/webinars/join", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userId: user.id, webinarId }),
+    body: JSON.stringify({ webinarId }),
   });
 
   const resData = await res.json();
@@ -422,12 +421,12 @@ export async function joinWebinarAction(webinarId: string) {
 
 // User Leaves Meeting Room
 export async function leaveWebinarAction(webinarId: string, durationSeconds: number) {
-  const user = await requireUser();
+  await requireUser();
 
   const res = await apiClient("/webinars/leave", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userId: user.id, webinarId, durationSeconds }),
+    body: JSON.stringify({ webinarId, durationSeconds }),
   });
 
   const resData = await res.json();
@@ -448,12 +447,12 @@ export async function leaveWebinarAction(webinarId: string, durationSeconds: num
 
 // Submit feedback (User)
 export async function submitFeedbackAction(webinarId: string, feedback: string, rating: number) {
-  const user = await requireUser();
+  await requireUser();
 
   const res = await apiClient("/webinars/feedback", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userId: user.id, webinarId, feedback, rating }),
+    body: JSON.stringify({ webinarId, feedback, rating }),
   });
 
   const resData = await res.json();
